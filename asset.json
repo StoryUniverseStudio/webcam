@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "webcam",
+  "title": "Webcam",
+  "description": "One adjustable webcam for Blender: a ball on a small stand, like those of about 2005.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/webcam",
+  "tags": [
+    "2000s",
+    "camera",
+    "computer",
+    "electronics",
+    "modern",
+    "office",
+    "webcam"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
