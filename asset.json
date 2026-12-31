@@ -1,24 +1,62 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "webcam",
   "title": "Webcam",
   "description": "One adjustable webcam for Blender: a ball on a small stand, like those of about 2005.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/webcam",
-  "tags": [
-    "2000s",
-    "camera",
-    "computer",
-    "electronics",
-    "modern",
-    "office",
-    "webcam"
-  ],
+  "tags": ["2000s", "camera", "computer", "electronics", "modern", "office", "webcam"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "webcam", "name": "Webcam", "offer": {"kind": "node_group", "name": "Webcam"}, "settings": {"Seed": 1}},
+    {
+      "id": "webcam-looking-up",
+      "name": "Webcam looking up",
+      "offer": {"kind": "node_group", "name": "Webcam"},
+      "settings": {"Seed": 2, "Tilt": 0.6, "Turned": 0.5}
+    }
+  ],
+  "movement": [
+    {"offer": {"kind": "node_group", "name": "Webcam"}, "setting": "Tilt", "kind": "turn"},
+    {"offer": {"kind": "node_group", "name": "Webcam"}, "setting": "Turned", "kind": "turn"}
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Webcam",
+        "kind": "node_group",
+        "file": "Webcam.blend",
+        "settings": [
+          {"name": "Size", "type": "number", "unit": "m", "default": 0.052, "min": 0.02, "max": 0.1, "description": "Across the ball"},
+          {"name": "Tilt", "type": "number", "unit": "rad", "default": 0.1, "min": -0.7, "max": 0.9, "description": "Up or down"},
+          {"name": "Turned", "type": "number", "unit": "rad", "default": 0.0, "min": -1.2, "max": 1.2},
+          {
+            "name": "Cable",
+            "type": "number",
+            "unit": "m",
+            "default": 0.25,
+            "min": 0.0,
+            "max": 2.0,
+            "description": "Along the surface behind it. 0 leaves it off"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Body", "Ring", "Lens", "Stand", "Cable colour"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Webcam", "kind": "object", "file": "Webcam.blend"}
+    ]
   }
 }
